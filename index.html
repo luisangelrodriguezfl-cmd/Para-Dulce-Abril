@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Universo: Dulce Abril</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff0054;
+            --neon-gold: #ffd700;
+            --deep-space: #020005;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background: var(--deep-space);
+            font-family: 'Montserrat', sans-serif;
+            color: white; overflow-x: hidden;
+            cursor: crosshair; /* Cambia el cursor para indicar interacción */
+        }
+
+        /* --- FONDO DE GALAXIA --- */
+        .galaxy-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a022d 0%, #05010a 100%);
+            z-index: -2;
+        }
+
+        .nebula {
+            position: fixed;
+            width: 200%; height: 200%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            animation: rotateNebula 180s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotateNebula {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- PANTALLA DE ENTRADA --- */
+        #entrance {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: black;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 2s;
+        }
+
+        #btn-launch {
+            background: none;
+            border: 2px solid var(--neon-gold);
+            color: var(--neon-gold);
+            padding: 20px 50px;
+            font-size: 1.5em;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            transition: 0.5s;
+        }
+
+        #btn-launch:hover { background: var(--neon-gold); color: black; box-shadow: 0 0 50px var(--neon-gold); }
+
+        /* --- CARTA DE CRISTAL --- */
+        .glass-master {
+            position: relative;
+            width: 85%;
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 60px 40px;
+            background: rgba(15, 2, 25, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 80px 20px;
+            box-shadow: 0 0 60px rgba(255, 0, 84, 0.3);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 2.5s ease-out;
+            z-index: 10;
+        }
+
+        /* --- TÍTULO DINÁMICO --- */
+        .magical-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5.5em;
+            margin: 0;
+            background: linear-gradient(90deg, #fff, var(--neon-gold), var(--neon-pink), #fff);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: flowColor 8s linear infinite;
+        }
+
+        @keyframes flowColor { 0% { background-position: 0%; } 100% { background-position: 300%; } }
+
+        /* --- FOTOS LATERALES MÁS CHICAS --- */
+        .photo-frame {
+            position: absolute;
+            width: 110px; height: 110px; /* Tamaño reducido como pediste */
+            border-radius: 50%;
+            border: 3px solid var(--neon-gold);
+            box-shadow: 0 0 20px var(--neon-gold);
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .photo-frame:hover { transform: scale(1.2) rotate(5deg); z-index: 100; }
+
+        .pos-1 { left: -130px; top: 0%; }
+        .pos-2 { left: -160px; top: 40%; }
+        .pos-3 { left: -130px; bottom: 0%; }
+        .pos-4 { right: -130px; top: 0%; }
+        .pos-5 { right: -160px; top: 40%; }
+        .pos-6 { right: -130px; bottom: 0%; }
+
+        @media (max-width: 1200px) { .photo-frame { display: none; } }
+
+        /* --- RASTRO DE CORAZONES (CURSOR) --- */
+        .cursor-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 20px;
+            animation: moveUpFade 1s forwards;
+        }
+
+        @keyframes moveUpFade {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+        }
+
+        /* --- MENSAJE --- */
+        .letter-content {
+            font-size: 1.2em;
+            line-height: 2;
+            text-align: justify;
+            color: #f8f8f8;
+            margin: 30px 0;
+            white-space: pre-line;
+        }
+
+        .mini-photo {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-pink);
+            margin: 10px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="soul-music" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="entrance">
+        <h2 style="font-family: 'Dancing Script', cursive; font-size: 3em; color: white;">Para el amor de mi vida... ✨</h2>
+        <button id="btn-launch" onclick="launchExperience()">Comenzar ❤️</button>
+    </div>
+
+    <div class="galaxy-container"><div class="nebula"></div></div>
+
+    <div id="main-card" class="glass-master">
+        <img src="foto1.jpg" class="photo-frame pos-1">
+        <img src="foto2.jpg" class="photo-frame pos-2">
+        <img src="foto1.jpg" class="photo-frame pos-3">
+        <img src="foto2.jpg" class="photo-frame pos-4">
+        <img src="foto1.jpg" class="photo-frame pos-5">
+        <img src="foto2.jpg" class="photo-frame pos-6">
+
+        <h1 class="magical-title">Dulce Abril</h1>
+        <div style="font-size: 1.2em; letter-spacing: 6px; color: var(--neon-gold); font-weight: 700;">MI UNIVERSO ENTERO ❤️</div>
+
+        <div class="letter-content">
+            Hola mi amor... te escribo esto porque la verdad aveces no me salen las palabras cuando te tengo de frente y me pongo todo nervioso pero kiero que sepas todo lo que traigo guardado aki en mi pecho. 💓 Primero que nada kiero desirte que eres lo mas bonito que me a pasado en toda mi vida, de verdad no te miento, llegaste cuando mas ocupaba a alguien y me cambiaste todo el mundo por completo. 🌎✨
+
+            Deveras perdoname mi vida, perdoname por alomejor no poderte dar todo lo que te mereses, me duele en el alma sentir que aveces te quedo a dever porque una mujer como tu se merese el cielo y las estrellas y yo aveces no tengo ni para darte los lujos que yo kisiera darte 😔💔 pero de lo que si puedes estar segura es que te amo muchisisisimo y que por ti voy a echarle ganas a todo para que algun dia no nos falte nada. 💪❤️
+
+            Eres la niña mas hermosa de este mundo y no te cambio por nada ni por nadie, me gusta todo de ti desde tu sonrisa asta como me miras. 😍 Te amo con todo mi corazon y espero que esto te guste porque de verdad me salio de adentro. 💖🌹
+        </div>
+
+        <div id="gallery-container"></div>
+
+        <div style="font-family: 'Dancing Script', cursive; font-size: 3.5em; color: var(--neon-gold); margin-top: 40px;">Luis Angel ❤️</div>
+    </div>
+
+    <script>
+        function launchExperience() {
+            document.getElementById('soul-music').play();
+            const entrance = document.getElementById('entrance');
+            entrance.style.opacity = '0';
+            setTimeout(() => entrance.remove(), 2000);
+
+            const card = document.getElementById('main-card');
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 500);
+
+            // Galería
+            const gal = document.getElementById('gallery-container');
+            for(let i=1; i<=21; i++) {
+                const img = document.createElement('img');
+                img.src = `foto${i}.jpg`;
+                img.className = 'mini-foto';
+                img.onerror = function() { this.style.display = 'none'; };
+                gal.appendChild(img);
+            }
+
+            // Lluvia de corazones automática
+            setInterval(() => spawnHeart(Math.random() * window.innerWidth, -50), 300);
+        }
+
+        // Rastro de corazones en el cursor
+        window.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.9) { // No crear tantos para no saturar
+                spawnHeart(e.clientX, e.clientY);
+            }
+        });
+
+        function spawnHeart(x, y) {
+            const h = document.createElement('div');
+            h.className = 'cursor-heart';
+            const colors = ['❤️', '💖', '✨', '💗'];
+            h.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+            h.style.left = x + 'px';
+            h.style.top = y + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 1000);
+        }
+    </script>
+</body>
+</html>
